@@ -1,0 +1,9 @@
+{
+  "title": "Vom Kraftwerk zur Kreativ-Location",
+  "description": "Die Karoline in der Karolinenstraße 45 – nur einen Steinwurf vom Messegelände entfernt. Früher Verwaltungsgebäude eines Kohlekraftwerks, heute Schmelztiegel für Kultur, Marke und Menschen.",
+  "timeline": [
+    { "period": "19. Jahrhundert", "text": "Erbaut als Verwaltungsgebäude des Kohlekraftwerks „Karoline". Neugotischer Backsteinbau mit echter Substanz." },
+    { "period": "1990er Jahre", "text": "Teilweiser Rückbau für die Lagerstraße. Das Gebäude überlebt – mit Charakter." },
+    { "period": "Seit 2015", "text": "Kosmos Karoline erweckt die Location zu neuem Leben. Kongresse, Partys, Kultur – hier geht alles." }
+  ]
+}

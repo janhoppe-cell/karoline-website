@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "number": "800+", "label": "Quadratmeter" },
+    { "number": "4", "label": "Etagen" },
+    { "number": "1000", "label": "Gäste max." },
+    { "number": "2015", "label": "Seit" }
+  ]
+}

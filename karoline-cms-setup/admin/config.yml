@@ -1,0 +1,117 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+# Locale for German UI
+locale: "de"
+
+collections:
+  # ── HERO SECTION ──
+  - name: "hero"
+    label: "Hero-Bereich"
+    files:
+      - name: "hero"
+        label: "Hero-Sektion"
+        file: "content/hero.json"
+        fields:
+          - { label: "Überschrift Zeile 1", name: "headline1", widget: "string", default: "Raum für" }
+          - { label: "Überschrift Zeile 2 (kursiv)", name: "headline2", widget: "string", default: "das Besondere" }
+          - { label: "Untertitel", name: "subtitle", widget: "text", default: "Ein neugotischer Backsteinbau aus dem 19. Jahrhundert..." }
+          - { label: "Button Text (primär)", name: "cta_primary", widget: "string", default: "Jetzt unverbindlich anfragen" }
+          - { label: "Button Text (sekundär)", name: "cta_secondary", widget: "string", default: "Räume entdecken" }
+
+  # ── STATISTIKEN ──
+  - name: "stats"
+    label: "Zahlen & Fakten"
+    files:
+      - name: "stats"
+        label: "Statistiken"
+        file: "content/stats.json"
+        fields:
+          - label: "Statistiken"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Zahl", name: "number", widget: "string" }
+              - { label: "Beschreibung", name: "label", widget: "string" }
+
+  # ── GESCHICHTE ──
+  - name: "story"
+    label: "Geschichte"
+    files:
+      - name: "story"
+        label: "Geschichte-Sektion"
+        file: "content/story.json"
+        fields:
+          - { label: "Überschrift", name: "title", widget: "string", default: "Vom Kraftwerk zur Kreativ-Location" }
+          - { label: "Beschreibung", name: "description", widget: "text" }
+          - label: "Timeline-Einträge"
+            name: "timeline"
+            widget: "list"
+            fields:
+              - { label: "Zeitraum", name: "period", widget: "string" }
+              - { label: "Beschreibung", name: "text", widget: "text" }
+
+  # ── EVENT-FORMATE ──
+  - name: "events"
+    label: "Event-Formate"
+    folder: "content/events"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titel", name: "title", widget: "string" }
+      - { label: "Icon (Emoji)", name: "icon", widget: "string" }
+      - { label: "Beschreibung", name: "description", widget: "text" }
+      - { label: "Reihenfolge", name: "order", widget: "number", value_type: "int", min: 1 }
+
+  # ── RÄUME ──
+  - name: "spaces"
+    label: "Räume"
+    folder: "content/spaces"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "title", widget: "string" }
+      - { label: "Bereich (z.B. Erdgeschoss)", name: "area", widget: "string" }
+      - { label: "Beschreibung", name: "description", widget: "text" }
+      - { label: "Bild", name: "image", widget: "image", required: false }
+      - { label: "Hintergrundfarbe (CSS)", name: "bg_color", widget: "string", default: "linear-gradient(135deg,#2a1f15,#1a1510)" }
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        fields:
+          - { label: "Tag-Text", name: "text", widget: "string" }
+          - { label: "Stil", name: "style", widget: "select", options: ["gold", "brick"], default: "gold" }
+      - { label: "Reihenfolge", name: "order", widget: "number", value_type: "int", min: 1 }
+
+  # ── AUSSTATTUNG ──
+  - name: "features"
+    label: "Ausstattung"
+    folder: "content/features"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Titel", name: "title", widget: "string" }
+      - { label: "Icon (Emoji)", name: "icon", widget: "string" }
+      - { label: "Beschreibung", name: "description", widget: "text" }
+      - { label: "Reihenfolge", name: "order", widget: "number", value_type: "int", min: 1 }
+
+  # ── KONTAKT ──
+  - name: "contact"
+    label: "Kontakt & CTA"
+    files:
+      - name: "contact"
+        label: "Kontaktdaten"
+        file: "content/contact.json"
+        fields:
+          - { label: "CTA Überschrift", name: "headline", widget: "string", default: "Euer Event. Unsere Bühne." }
+          - { label: "CTA Text", name: "text", widget: "text" }
+          - { label: "E-Mail", name: "email", widget: "string", default: "info@kosmoskaroline.de" }
+          - { label: "Telefon", name: "phone", widget: "string", default: "+49 40 228 131 09" }
+          - { label: "Adresse", name: "address", widget: "text", default: "Karolinenstraße 45, 20357 Hamburg" }
+          - { label: "Anfahrt-Info", name: "directions", widget: "text", default: "5 Min. S/U Sternschanze, direkt an der Messe Hamburg" }
+          - { label: "Website", name: "website", widget: "string", default: "kosmoskaroline.de" }
+          - { label: "Instagram", name: "instagram", widget: "string", default: "@kosmos.karoline" }

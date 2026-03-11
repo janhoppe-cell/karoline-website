@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Location – Karoline by Kosmos Karoline</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0a0a0a;--off-black:#141414;--dark:#1c1c1c;--charcoal:#2a2a2a;
+  --warm-gray:#8a8279;--sand:#c4b9a8;--cream:#f0ebe3;--off-white:#f7f5f2;--white:#fff;
+  --accent:#d4a853;--accent-dim:rgba(212,168,83,.15);
+  --brick:#b44a2d;--brick-dim:rgba(180,74,45,.1);
+  --r:12px;--r-lg:20px;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--off-white);color:var(--dark);line-height:1.65;-webkit-font-smoothing:antialiased}
+
+/* ─── NAV ─── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:90;padding:16px 20px;transition:background .4s,backdrop-filter .4s}
+.nav.scrolled{background:rgba(10,10,10,.92);backdrop-filter:blur(20px)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:-.01em}
+.nav-logo span{color:var(--accent);font-style:italic;font-weight:500}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s;letter-spacing:.02em}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--accent)!important;color:var(--black)!important;padding:10px 24px;border-radius:100px;font-weight:600!important;transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(212,168,83,.3)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:transform .3s}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+
+/* ─── HERO ─── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:0 20px 60px;overflow:hidden;background:var(--black)}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1a1510 0%,#2a1f15 30%,#1c1612 60%,#0f0d0a 100%);opacity:1}
+.hero-grain{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-pattern{position:absolute;inset:0;opacity:.06;background:repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(212,168,83,.3) 80px,rgba(212,168,83,.3) 81px)}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%}
+.hero-label{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:24px}
+.hero-label::before{content:'';width:32px;height:1px;background:var(--accent)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:800;color:var(--white);line-height:1;letter-spacing:-.03em;margin-bottom:24px}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+.hero-sub{color:rgba(255,255,255,.6);font-size:clamp(1rem,2vw,1.2rem);max-width:560px;line-height:1.7;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--black);padding:16px 36px;border-radius:100px;text-decoration:none;font-weight:600;font-size:.95rem;transition:all .25s;border:none;cursor:pointer}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,168,83,.35)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);padding:16px 36px;border-radius:100px;text-decoration:none;font-weight:500;font-size:.95rem;border:1px solid rgba(255,255,255,.2);transition:all .25s;cursor:pointer}
+.btn-outline:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.05)}
+.hero-scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.3);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero-scroll::after{content:'';width:1px;height:32px;background:linear-gradient(to bottom,rgba(255,255,255,.3),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:.8}}
+
+/* ─── STATS BAR ─── */
+.stats{background:var(--black);padding:40px 20px;border-bottom:1px solid rgba(255,255,255,.06)}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--accent);line-height:1}
+.stat-label{color:rgba(255,255,255,.4);font-size:.78rem;font-weight:500;margin-top:6px;letter-spacing:.04em}
+@media(max-width:640px){.stats-inner{grid-template-columns:repeat(2,1fr);gap:32px}}
+
+/* ─── SECTIONS ─── */
+.section{padding:clamp(64px,10vw,120px) 20px}
+.section-dark{background:var(--off-black);color:var(--white)}
+.section-warm{background:var(--cream)}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--accent)}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:20px}
+.section-desc{color:var(--warm-gray);font-size:1.05rem;max-width:560px;line-height:1.8;margin-bottom:48px}
+.section-dark .section-desc{color:rgba(255,255,255,.5)}
+
+/* ─── STORY ─── */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story-visual{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#2a1f15,#1a1510);border-radius:var(--r-lg);overflow:hidden}
+.story-visual::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(212,168,83,.05) 40px,rgba(212,168,83,.05) 41px);z-index:1}
+.story-visual .brick-overlay{position:absolute;inset:0;opacity:.15;background:repeating-linear-gradient(90deg,rgba(180,74,45,.3) 0px,rgba(180,74,45,.3) 60px,transparent 60px,transparent 65px),repeating-linear-gradient(0deg,rgba(180,74,45,.2) 0px,rgba(180,74,45,.2) 25px,transparent 25px,transparent 27px)}
+.story-visual .year{position:absolute;bottom:32px;right:32px;font-family:'Playfair Display',serif;font-size:6rem;font-weight:800;color:rgba(212,168,83,.08);line-height:1;z-index:2}
+.story-visual .badge-inner{position:absolute;top:32px;left:32px;background:rgba(212,168,83,.15);border:1px solid rgba(212,168,83,.25);padding:10px 20px;border-radius:100px;color:var(--accent);font-size:.75rem;font-weight:600;letter-spacing:.08em;z-index:2}
+.timeline{display:flex;flex-direction:column;gap:28px;margin-top:40px}
+.timeline-item{display:flex;gap:16px;align-items:flex-start}
+.timeline-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:8px}
+.timeline-text{font-size:.9rem;color:var(--warm-gray);line-height:1.7}
+.timeline-text strong{color:var(--dark);font-weight:600}
+@media(max-width:768px){.story-grid{grid-template-columns:1fr;gap:40px}}
+
+/* ─── EVENT TYPES ─── */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.event-card{background:var(--charcoal);border-radius:var(--r-lg);padding:36px 28px;border:1px solid rgba(255,255,255,.06);transition:all .3s;position:relative;overflow:hidden}
+.event-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);opacity:0;transition:opacity .3s}
+.event-card:hover{border-color:rgba(212,168,83,.2);transform:translateY(-4px)}
+.event-card:hover::before{opacity:1}
+.event-icon{font-size:2rem;margin-bottom:20px;display:block}
+.event-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:10px}
+.event-card p{color:rgba(255,255,255,.45);font-size:.88rem;line-height:1.7}
+
+/* ─── SPACES ─── */
+.spaces-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.space-card{background:var(--white);border-radius:var(--r-lg);overflow:hidden;border:1px solid rgba(0,0,0,.06);transition:all .3s}
+.space-card:hover{box-shadow:0 20px 60px rgba(0,0,0,.08);transform:translateY(-4px)}
+.space-visual{height:200px;position:relative;overflow:hidden}
+.space-visual .gradient-bg{position:absolute;inset:0}
+.space-visual .space-label{position:absolute;bottom:16px;left:16px;background:rgba(10,10,10,.75);backdrop-filter:blur(8px);color:var(--white);font-size:.72rem;font-weight:600;letter-spacing:.08em;padding:6px 14px;border-radius:100px}
+.space-info{padding:28px 24px}
+.space-info h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.space-info p{color:var(--warm-gray);font-size:.88rem;margin-bottom:20px;line-height:1.7}
+.space-meta{display:flex;gap:12px;flex-wrap:wrap}
+.space-tag{font-size:.72rem;font-weight:600;padding:5px 14px;border-radius:100px;background:var(--accent-dim);color:var(--accent);letter-spacing:.02em}
+.space-tag.alt{background:var(--brick-dim);color:var(--brick)}
+
+/* ─── FEATURES ─── */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:32px}
+.feature{text-align:center;padding:32px 20px}
+.feature-icon{width:56px;height:56px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.5rem}
+.feature h4{font-weight:600;font-size:1rem;margin-bottom:8px}
+.feature p{color:var(--warm-gray);font-size:.85rem;line-height:1.7}
+
+/* ─── CTA SECTION ─── */
+.cta-section{position:relative;padding:clamp(80px,12vw,140px) 20px;overflow:hidden;background:var(--black);text-align:center}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,83,.06),transparent 70%)}
+.cta-inner{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.cta-section h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:20px;letter-spacing:-.02em}
+.cta-section p{color:rgba(255,255,255,.5);font-size:1.05rem;margin-bottom:40px;line-height:1.8}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* ─── LOCATION INFO ─── */
+.location-bar{background:var(--off-black);border-top:1px solid rgba(255,255,255,.06);padding:48px 20px}
+.location-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.loc-item{text-align:center}
+.loc-item .loc-label{color:rgba(255,255,255,.35);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.loc-item .loc-value{color:var(--white);font-size:1rem;font-weight:500}
+.loc-item .loc-value a{color:var(--accent);text-decoration:none}
+@media(max-width:640px){.location-inner{grid-template-columns:1fr;gap:28px}}
+
+/* ─── FOOTER ─── */
+footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);padding:32px 20px;text-align:center}
+footer p{color:rgba(255,255,255,.25);font-size:.78rem}
+footer a{color:var(--accent);text-decoration:none}
+
+/* ─── ANIMATIONS ─── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+<div class="nav-inner">
+  <a href="#" class="nav-logo">Karoline<span>.</span></a>
+  <div class="nav-links">
+    <a href="#story">Geschichte</a>
+    <a href="#spaces">Räume</a>
+    <a href="#events">Events</a>
+    <a href="#kontakt" class="nav-cta">Anfragen</a>
+  </div>
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-bg"></div>
+<div class="hero-grain"></div>
+<div class="hero-pattern"></div>
+<div class="hero-content">
+  <div class="hero-label">Kosmos Karoline &middot; Hamburg</div>
+  <h1>Raum für<br><em>das Besondere</em></h1>
+  <p class="hero-sub">Ein neugotischer Backsteinbau aus dem 19. Jahrhundert. Vier Etagen. Wandelbare Räume. Rauer Charme. Mitten in Hamburgs Schanze – die Karoline ist Spielfläche für Events, die bleiben.</p>
+  <div class="hero-actions">
+    <a href="#kontakt" class="btn-primary">Jetzt unverbindlich anfragen</a>
+    <a href="#spaces" class="btn-outline">Räume entdecken</a>
+  </div>
+</div>
+<div class="hero-scroll">Scroll<span></span></div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+<div class="stats-inner">
+  <div class="stat reveal"><div class="stat-num">800+</div><div class="stat-label">Quadratmeter</div></div>
+  <div class="stat reveal reveal-delay-1"><div class="stat-num">4</div><div class="stat-label">Etagen</div></div>
+  <div class="stat reveal reveal-delay-2"><div class="stat-num">1000</div><div class="stat-label">Gäste max.</div></div>
+  <div class="stat reveal reveal-delay-3"><div class="stat-num">2015</div><div class="stat-label">Seit</div></div>
+</div>
+</div>
+
+<!-- STORY -->
+<section class="section" id="story">
+<div class="section-inner">
+  <div class="story-grid">
+    <div class="reveal">
+      <div class="section-label">Die Geschichte</div>
+      <div class="section-title">Vom Kraftwerk<br>zur Kreativ-Location</div>
+      <div class="section-desc">Die Karoline in der Karolinenstraße 45 – nur einen Steinwurf vom Messegelände entfernt. Früher Verwaltungsgebäude eines Kohlekraftwerks, heute Schmelztiegel für Kultur, Marke und Menschen.</div>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-text"><strong>19. Jahrhundert</strong> – Erbaut als Verwaltungsgebäude des Kohlekraftwerks „Karoline". Neugotischer Backsteinbau mit echter Substanz.</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-text"><strong>1990er Jahre</strong> – Teilweiser Rückbau für die Lagerstraße. Das Gebäude überlebt – mit Charakter.</div></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-text"><strong>Seit 2015</strong> – Kosmos Karoline erweckt die Location zu neuem Leben. Kongresse, Partys, Kultur – hier geht alles.</div></div>
+      </div>
+    </div>
+    <div class="story-visual reveal reveal-delay-2">
+      <div class="brick-overlay"></div>
+      <div class="badge-inner">Neugotik &middot; Backstein</div>
+      <div class="year">1890</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- EVENTS -->
+<section class="section section-dark" id="events">
+<div class="section-inner">
+  <div class="section-label">Event-Formate</div>
+  <div class="section-title" style="color:var(--white)">Was hier passiert</div>
+  <div class="section-desc">Ob Kongress, PR-Event, Weihnachtsfeier, Privatparty oder Studioaufnahme – die Karoline bietet den Rahmen für alles, was inspiriert.</div>
+  
+  <div class="events-grid">
+    <div class="event-card reveal">
+      <span class="event-icon">&#127908;</span>
+      <h3>Kongresse & Tagungen</h3>
+      <p>Professionelle Settings mit modernster Technik. Lichtdurchflutete Räume mit hohen Decken und flexiblen Bestuhlung.</p>
+    </div>
+    <div class="event-card reveal reveal-delay-1">
+      <span class="event-icon">&#127878;</span>
+      <h3>Firmenevents & Feiern</h3>
+      <p>Von der Weihnachtsfeier bis zum Sommerfest. Maßgeschneiderte Erlebnisse für Teams jeder Größe.</p>
+    </div>
+    <div class="event-card reveal reveal-delay-2">
+      <span class="event-icon">&#128161;</span>
+      <h3>Brand Experiences</h3>
+      <p>Produktpräsentationen, PR-Events und Markeninszenierungen im urbanen Setting mit rauem Charme.</p>
+    </div>
+    <div class="event-card reveal reveal-delay-3">
+      <span class="event-icon">&#127926;</span>
+      <h3>Kultur & Party</h3>
+      <p>Konzerte, Club-Nights, Community-Formate. Zwei Floors im Erdgeschoss für Nächte, die bleiben.</p>
+    </div>
+    <div class="event-card reveal">
+      <span class="event-icon">&#127909;</span>
+      <h3>Foto & Film</h3>
+      <p>Einzigartige Kulissen mit Backsteinwänden, Sichtbeton und natürlichem Licht für Produktionen jeder Art.</p>
+    </div>
+    <div class="event-card reveal reveal-delay-1">
+      <span class="event-icon">&#127860;</span>
+      <h3>Pre-Events & Catering</h3>
+      <p>Pre-Breakfast, Pre-Dinner, Aftershow. Wir gestalten das individuelle Warm-up für euer Hauptevent.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SPACES -->
+<section class="section section-warm" id="spaces">
+<div class="section-inner">
+  <div class="section-label">Die Räume</div>
+  <div class="section-title">Vier Etagen,<br>unendliche Möglichkeiten</div>
+  <div class="section-desc">Fünf Räume mit hohen Decken, Säulen und großen Fensterfronten. Plus ein ganzjährig geschützter Außenbereich unter dem Vordach der Hamburger Messe.</div>
+  
+  <div class="spaces-grid">
+    <div class="space-card reveal">
+      <div class="space-visual">
+        <div class="gradient-bg" style="background:linear-gradient(135deg,#2a1f15,#1a1510)"></div>
+        <div class="space-label">Erdgeschoss</div>
+      </div>
+      <div class="space-info">
+        <h3>Die Halle</h3>
+        <p>Das Herzstück. Zwei verbundene Floors mit industriellem Charme, hohen Decken und der perfekten Bühne für Großveranstaltungen.</p>
+        <div class="space-meta">
+          <span class="space-tag">Bis 500 Gäste</span>
+          <span class="space-tag alt">Bühne & Technik</span>
+        </div>
+      </div>
+    </div>
+    <div class="space-card reveal reveal-delay-1">
+      <div class="space-visual">
+        <div class="gradient-bg" style="background:linear-gradient(135deg,#1a3a35,#0f2420)"></div>
+        <div class="space-label">Obergeschoss</div>
+      </div>
+      <div class="space-info">
+        <h3>Der Salon</h3>
+        <p>Lichtdurchflutet und wandelbar. Ideal für Tagungen, Workshops und intimate Dinner-Formate in besonderem Ambiente.</p>
+        <div class="space-meta">
+          <span class="space-tag">Flexibel teilbar</span>
+          <span class="space-tag alt">Tageslicht</span>
+        </div>
+      </div>
+    </div>
+    <div class="space-card reveal reveal-delay-2">
+      <div class="space-visual">
+        <div class="gradient-bg" style="background:linear-gradient(135deg,#2a1525,#1a0f18)"></div>
+        <div class="space-label">Außenbereich</div>
+      </div>
+      <div class="space-info">
+        <h3>Die Terrasse</h3>
+        <p>Ganzjährig nutzbar durch das schützende Vordach der Hamburger Messe. Perfekt für Empfänge, Pausen und Sommerfeste.</p>
+        <div class="space-meta">
+          <span class="space-tag">Ganzjährig</span>
+          <span class="space-tag alt">Überdacht</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+<div class="section-inner">
+  <div class="section-label">Ausstattung</div>
+  <div class="section-title">Alles da, was ihr braucht</div>
+  <div class="section-desc">Moderne Technik im historischen Gewand. Wir haben die Infrastruktur – und für alles andere die richtigen Partner im Kosmos.</div>
+  
+  <div class="features-grid">
+    <div class="feature reveal">
+      <div class="feature-icon">&#127911;</div>
+      <h4>Sound & Licht</h4>
+      <p>Professionelle Veranstaltungstechnik im Haus. Hochwertige Licht- und Soundanlagen für jedes Format.</p>
+    </div>
+    <div class="feature reveal reveal-delay-1">
+      <div class="feature-icon">&#128225;</div>
+      <h4>Medientechnik</h4>
+      <p>Beamer, Screens, Streaming-Setup. Für Präsentationen, Konferenzen und hybride Event-Formate.</p>
+    </div>
+    <div class="feature reveal reveal-delay-2">
+      <div class="feature-icon">&#127860;</div>
+      <h4>Catering-Optionen</h4>
+      <p>Von Streetfood bis Fine Dining. Flexible Catering-Lösungen über unser Partnernetzwerk.</p>
+    </div>
+    <div class="feature reveal reveal-delay-3">
+      <div class="feature-icon">&#128652;</div>
+      <h4>Beste Anbindung</h4>
+      <p>5 Min. vom S/U-Bahnhof Sternschanze. Direkt an der Messe Hamburg. Mitten im Karoviertel.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="kontakt">
+<div class="cta-inner reveal">
+  <div class="section-label" style="justify-content:center">Jetzt anfragen</div>
+  <h2>Euer Event.<br>Unsere Bühne.</h2>
+  <p>Ob Firmenevent, Kulturformat oder private Feier – erzählt uns von eurem Plan. Wir machen den Rest. Unverbindlich und persönlich.</p>
+  <div class="cta-actions">
+    <a href="mailto:info@kosmoskaroline.de" class="btn-primary">info@kosmoskaroline.de</a>
+    <a href="tel:+494022813109" class="btn-outline">+49 40 228 131 09</a>
+  </div>
+</div>
+</section>
+
+<!-- LOCATION -->
+<div class="location-bar">
+<div class="location-inner">
+  <div class="loc-item">
+    <div class="loc-label">Adresse</div>
+    <div class="loc-value">Karolinenstraße 45<br>20357 Hamburg</div>
+  </div>
+  <div class="loc-item">
+    <div class="loc-label">Anfahrt</div>
+    <div class="loc-value">5 Min. S/U Sternschanze<br>Direkt an der Messe Hamburg</div>
+  </div>
+  <div class="loc-item">
+    <div class="loc-label">Web</div>
+    <div class="loc-value"><a href="https://www.kosmoskaroline.de" target="_blank">kosmoskaroline.de</a><br><a href="https://www.instagram.com/kosmos.karoline/" target="_blank">@kosmos.karoline</a></div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<p>&copy; 2026 Kosmos Karoline &middot; elbmenschen Projekte GmbH &middot; <a href="https://www.kosmoskaroline.de/die-agentur/agb/">AGB</a></p>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)});
+
+// Reveal on scroll
+const ro=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+});
+</script>
+
+</body>
+</html>
